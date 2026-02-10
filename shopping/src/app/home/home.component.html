@@ -1,0 +1,294 @@
+<!-- Hero -->
+<div
+  class="h-screen w-full bg-cover bg-center"
+  style="background-image: url('/assets/bacground-home.png');">
+  <a href="https://berbiebeauty.com/product-category/drop-10/" class="w-full h-screen block cursor-pointer"></a>
+</div>
+
+<div class="gallery">
+  <!-- Image 1 -->
+  <div class="card new">
+    <img src="/assets/A1.jpg" alt="image 1">
+    <span class="badge">NEW</span>
+
+    <div class="overlay">
+      <p>Texte 1</p>
+      <span class="arrow">➜</span>
+    </div>
+  </div>
+
+  <!-- Image 2 -->
+  <div class="card">
+    <img src="/assets/a.jpg" alt="image 2">
+    <div class="overlay">
+      <p>Texte 2</p>
+      <span class="arrow">➜</span>
+    </div>
+  </div>
+
+  <!-- Image 3 -->
+  <div class="card">
+    <img src="/assets/culotte2.jpg" alt="image 3">
+    <div class="overlay">
+      <p>Texte 3</p>
+      <span class="arrow">➜</span>
+    </div>
+  </div>
+
+  <!-- Image 4 -->
+  <div class="card">
+    <img src="/assets/A4.jpg" alt="image 4">
+    <div class="overlay">
+      <p>Texte 4</p>
+      <span class="arrow">➜</span>
+    </div>
+  </div>
+
+  <!-- Image 5 -->
+  <div class="card">
+    <img src="/assets/A5.jpg" alt="image 5">
+    <div class="overlay">
+      <p>Texte 5</p>
+      <span class="arrow">➜</span>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="section">
+  <h1 class="title">Discover Our New Arrivals</h1>
+
+  <div class="gallery1">
+    <div class="item up">
+      <img src="/assets/A6.jpg" alt="">
+      <p class="desc">Chaussure moderne</p>
+      <strong class="price">25 000 FCFA</strong>
+    </div>
+
+    <div class="item down">
+      <img src="/assets/A3.jpg" alt="">
+      <p class="desc">Sac en cuir</p>
+      <strong class="price">40 000 FCFA</strong>
+    </div>
+
+    <div class="item">
+      <img src="/assets/A7.jpg" alt="">
+      <p class="desc">Montre élégante</p>
+      <strong class="price">60 000 FCFA</strong>
+    </div>
+
+    <div class="item up">
+      <img src="/assets/A8.jpg" alt="">
+      <p class="desc">Chemise premium</p>
+      <strong class="price">18 000 FCFA</strong>
+    </div>
+
+    <div class="item down">
+      <img src="/assets/A9.jpg" alt="">
+      <p class="desc">Lunettes stylées</p>
+      <strong class="price">12 000 FCFA</strong>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- New Arrivals: titre + tabs + carousel -->
+<section class="w-full py-12 md:py-16">
+  <div class="max-w-6xl !mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-light text-center text-[#2c3e50] tracking-wide mb-8">
+      New Arrivals
+    </h2>
+
+    <!-- Tabs -->
+    <nav class="flex justify-center gap-8 md:gap-12 mb-10" role="tablist">
+      @for (tab of newArrivalsTabs; track tab.slug; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeTabIndex === i"
+          (click)="setActiveTab(i)"
+          class="pb-2 text-sm md:text-base font-medium tracking-wider uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#e8b4b8]"
+          [class.text-[#2c3e50]]="activeTabIndex !== i"
+          [class.text-[#2c3e50]]="activeTabIndex === i"
+          [class.border-b-2]="activeTabIndex === i"
+          [class.border-[#e8b4b8]]="activeTabIndex === i"
+          [class.border-transparent]="activeTabIndex !== i">
+          {{ tab.label }}
+        </button>
+      }
+    </nav>
+
+    <!-- Carousel -->
+    <div class="relative">
+      <div
+        #carouselScroll
+        class="carousel-scroll flex gap-4 md:gap-6 overflow-x-auto overflow-y-hidden pb-2 snap-x snap-mandatory scroll-smooth scrollbar-hide"
+        (scroll)="onCarouselScroll()">
+        @if (loadingTab === activeTabIndex) {
+          <div class="flex items-center justify-center w-full min-h-[280px] text-[#6c757d]">
+            Chargement…
+          </div>
+        } @else {
+          @for (article of productsByTab[activeTabIndex]; track $index) {
+            <article
+              class="flex-shrink-0 w-[220px] md:w-[260px] snap-start bg-white overflow-hidden transition-shadow">
+              <div class="relative group">
+                <a [routerLink]="['/detail', article.id]" class="block aspect-square">
+                  <img
+                    [src]="getProductImage(article)"
+                    [alt]="article.nom"
+                    class="w-full object-cover h-[324px]" />
+                </a>
+                <!-- Overlay au survol : barre noire Quick View en haut + boutons -->
+                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none flex flex-col">
+                  <!-- Barre noire Quick View en haut -->
+                  <a
+                    [routerLink]="['/detail', article.id]"
+                    class="flex items-center !mt-auto justify-center gap-2 w-full bg-black py-3 text-white text-sm font-medium tracking-widest uppercase pointer-events-auto hover:bg-gray-900 transition-colors">
+                    <i class="fa fa-eye"></i>
+                    <span>Quick View</span>
+                  </a>
+                  <!-- Boutons coin supérieur droit -->
+                  <div class="absolute top-3 right-3 flex flex-col gap-2 pointer-events-auto">
+                    <button type="button" class="w-10 h-10 rounded-full bg-white border border-black flex items-center justify-center hover:bg-gray-100 transition-colors" aria-label="Favoris">
+                      <i class="far fa-heart text-black"></i>
+                    </button>
+                    <button type="button" class="w-10 h-10 rounded-full bg-white border border-black flex items-center justify-center hover:bg-gray-100 transition-colors" aria-label="Ajouter au panier">
+                      <i class="fa fa-lock text-black"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="!py-6 px-6 text-center">
+                <h3 class="font-medium text-[#2c3e50] text-sm md:text-base uppercase tracking-wide line-clamp-1">
+                  {{ article.nom }}
+                </h3>
+                <p class="mt-1 text-[#2c3e50] font-medium">
+                  {{ formatPrice(article.prix) }}
+                </p>
+                <a
+                  [routerLink]="['/detail', article.id]"
+                  class="inline-block mt-2 text-sm text-[#767676] hover:text-[#767676] underline underline-offset-2">
+                  Quick View
+                </a>
+              </div>
+            </article>
+          }
+        }
+      </div>
+
+      <!-- Indicateur de scroll (ligne grise + segment rose qui se déplace) -->
+      <div class="mt-6 h-0.5 w-full max-w-md !mx-auto bg-gray-300 rounded overflow-visible relative">
+        <div
+          class="absolute h-full w-1/3 max-w-[120px] bg-[#e8b4b8] rounded transition-all duration-150"
+          [style.left.%]="carouselScrollProgress * 67">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="newDrop" >
+  <h1 class="TitleNewdrop">New Drop</h1>
+  <div class="articles-grid">
+
+    <div class="article-card" *ngFor="let article of articles" (click)="goToDetail(article)">
+
+      <div class="image-wrapper">
+
+        <img [src]="apiUrl + article.images[0]" alt="{{ article.nom }}">
+        <i class="far fa-heart text-black icon1"></i>
+        <i class="fa fa-eye icon2"></i>
+      </div>
+
+      <!-- Description sous l'image -->
+      <div class="article-info">
+
+        <p class="description">{{ article.nom }}</p>
+        <p class="price">{{ article.prix }} FCFA</p>
+        <p class="option">Select options</p>
+        <p>Quick View</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<section class="categories-section">
+  <h2 class="section-title">Nos Catégories Populaires</h2>
+
+  <div class="items-wrapper">
+    <div class="item-box">
+      <div class="item-left">
+        <img src="/assets/culotte.jpg" alt="icon" />
+        <span>Homme</span>
+      </div>
+      <div class="item-arrow">➜</div>
+    </div>
+
+    <div class="item-box">
+      <div class="item-left">
+        <img src="/assets/culotte.jpg" alt="icon" />
+        <span>Femme</span>
+      </div>
+      <div class="item-arrow">➜</div>
+    </div>
+
+    <div class="item-box">
+      <div class="item-left">
+        <img src="/assets/culotte.jpg" alt="icon" />
+        <span>Enfant</span>
+      </div>
+      <div class="item-arrow">➜</div>
+    </div>
+
+    <div class="item-box">
+      <div class="item-left">
+        <img src="/assets/culotte.jpg" alt="icon" />
+        <span>Sport</span>
+      </div>
+      <div class="item-arrow">➜</div>
+    </div>
+
+    <div class="item-box">
+      <div class="item-left">
+        <img src="/assets/culotte.jpg" alt="icon" />
+        <span>Chaussures</span>
+      </div>
+      <div class="item-arrow">➜</div>
+    </div>
+
+    <div class="item-box">
+      <div class="item-left">
+        <img src="/assets/culotte.jpg" alt="icon" />
+        <span>Accessoires</span>
+      </div>
+      <div class="item-arrow">➜</div>
+    </div>
+
+    <div class="item-box">
+      <div class="item-left">
+        <img src="/assets/culotte.jpg" alt="icon" />
+        <span>Nouveautés</span>
+      </div>
+      <div class="item-arrow">➜</div>
+    </div>
+
+    <div class="item-box">
+      <div class="item-left">
+        <img src="/assets/culotte.jpg" alt="icon" />
+        <span>Promotions</span>
+      </div>
+      <div class="item-arrow">➜</div>
+    </div>
+  </div>
+</section>
