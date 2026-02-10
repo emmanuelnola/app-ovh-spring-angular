@@ -1,0 +1,19 @@
+# IDE
+.idea/
+*.iml
+
+# Spring Boot
+MVC/target/
+MVC/*.log
+
+# Angular
+shopping/node_modules/
+shopping/dist/
+shopping/.angular/
+
+# Env
+.env
+
+# OS
+.DS_Store
+Thumbs.db
